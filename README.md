@@ -2,6 +2,10 @@
 
 This project implements a fuzzy logic system to determine the optimal amount of water to irrigate crops based on soil moisture, temperature, and humidity.
 
+## Live Link
+
+[https://fuzzylogicsystem-njaasxkrhcmiljkq7jzjmm.streamlit.app/]
+
 ## Requirements
 
 *   Python 3
