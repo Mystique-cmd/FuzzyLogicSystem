@@ -7,7 +7,8 @@ This project implements a fuzzy logic system to determine the optimal amount of 
 *   Python 3
 *   NumPy
 *   scikit-fuzzy
-*   Matplotlib
+*   Streamlit
+*   Plotly
 
 ## Installation
 
@@ -30,34 +31,15 @@ This project implements a fuzzy logic system to determine the optimal amount of 
 
 ## Usage
 
-Run the `fuzzy_irrigation.py` script with the following command-line arguments:
+This project now includes a Streamlit application for interactive use.
+
+To run the Streamlit application:
 
 ```bash
-python3 fuzzy_irrigation.py --soil-moisture <value> --temperature <value> --humidity <value>
+streamlit run app.py
 ```
 
-*   `--soil-moisture`: The soil moisture level (0-100%).
-*   `--temperature`: The temperature in Celsius (0-50°C).
-*   `--humidity`: The humidity level (0-100%).
-
-## Example
-
-```bash
-python3 fuzzy_irrigation.py --soil-moisture 35 --temperature 32 --humidity 30
-```
-
-**Output:**
-
-```
-Recommended Irrigation Level: 66.23456790123457
-Output graph saved to irrigation_output.png
-```
-
-## Output Graph
-
-The script will generate an output graph named `irrigation_output.png` that visualizes the fuzzy logic control system's output. The graph shows the membership functions for the `irrigation` variable and the defuzzified output value.
-
-![Irrigation Output Graph](irrigation_output.png)
+This command will start the Streamlit server and open the application in your default web browser. You can then interact with the application to get the recommended irrigation level based on the input parameters and visualize the fuzzy logic system.
 
 ## Fuzzy Logic System
 

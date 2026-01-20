@@ -2,7 +2,6 @@
 import numpy as np
 import skfuzzy as fuzz
 from skfuzzy import control as ctrl
-import matplotlib.pyplot as plt
 
 def create_fuzzy_system():
     """
@@ -51,30 +50,3 @@ def create_fuzzy_system():
     irrigation_ctrl = ctrl.ControlSystem([rule1, rule2, rule3, rule4, rule5, rule6, rule7, rule8, rule9])
     
     return irrigation_ctrl
-
-if __name__ == '__main__':
-    import argparse
-
-    parser = argparse.ArgumentParser(description='Fuzzy Logic Irrigation Controller')
-    parser.add_argument('--soil-moisture', type=float, required=True, help='Soil moisture (0-100%)')
-    parser.add_argument('--temperature', type=float, required=True, help='Temperature (0-50°C)')
-    parser.add_argument('--humidity', type=float, required=True, help='Humidity (0-100%)')
-    args = parser.parse_args()
-
-    irrigation_system = create_fuzzy_system()
-    irrigation_simulation = ctrl.ControlSystemSimulation(irrigation_system)
-
-    irrigation_simulation.input['soil_moisture'] = args.soil_moisture
-    irrigation_simulation.input['temperature'] = args.temperature
-    irrigation_simulation.input['humidity'] = args.humidity
-
-    # Compute the result
-    irrigation_simulation.compute()
-
-    print("Recommended Irrigation Level:", irrigation_simulation.output['irrigation'])
-    
-    irrigation = next(c for c in irrigation_system.consequents if c.label == 'irrigation')
-    irrigation.view(sim=irrigation_simulation)
-    import matplotlib.pyplot as plt
-    plt.savefig('irrigation_output.png')
-    print("Output graph saved to irrigation_output.png")
